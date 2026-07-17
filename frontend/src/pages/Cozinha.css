@@ -1,0 +1,160 @@
+/* --- KDS: SISTEMA DE COZINHA PROFISSIONAL --- */
+
+.kds-container {
+  background-color: #222; /* Fundo escuro para não cansar a vista na cozinha */
+  min-height: 100vh;
+  padding: 20px;
+  color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* HEADER */
+.kds-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #333;
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border: 1px solid #444;
+}
+
+.kds-tabs button {
+  background: transparent;
+  border: 1px solid #555;
+  color: #aaa;
+  padding: 10px 20px;
+  margin-left: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.kds-tabs button.active {
+  background: #ea1d2c;
+  color: white;
+  border-color: #ea1d2c;
+}
+
+/* GRID DE PEDIDOS */
+.kds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 15px;
+}
+
+/* CARTÃO DO PEDIDO (TICKET) */
+.ticket {
+  background: #fdfdfd;
+  color: #333;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  animation: slideIn 0.3s ease-out;
+  border: 2px solid transparent;
+}
+
+@keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* CORES DE URGÊNCIA (Borda e Header) */
+.ticket.normal .ticket-header { background: #28a745; color: white; } /* Verde (< 10min) */
+.ticket.atencao .ticket-header { background: #ffc107; color: black; } /* Amarelo (10-20min) */
+.ticket.atrasado .ticket-header { background: #dc3545; color: white; animation: pulso 2s infinite; } /* Vermelho (> 20min) */
+.ticket.atrasado { border-color: #dc3545; }
+
+@keyframes pulso { 0% { opacity: 1; } 50% { opacity: 0.8; } 100% { opacity: 1; } }
+
+.ticket-header {
+  padding: 10px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+}
+
+.timer-badge {
+  background: rgba(0,0,0,0.2);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 1.1rem;
+}
+
+/* CORPO DO PEDIDO */
+.ticket-body {
+  padding: 15px;
+  flex: 1;
+  background: #fff;
+}
+
+.cliente-info {
+  border-bottom: 2px dashed #eee;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+.cliente-nome { font-size: 1.4rem; font-weight: 800; display: block; }
+.tipo-entrega { font-size: 0.9rem; text-transform: uppercase; font-weight: bold; color: #555; }
+
+/* LISTA DE ITENS */
+.item-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 8px;
+  padding: 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 0.2s;
+  border-bottom: 1px solid #f0f0f0;
+}
+.item-row:hover { background: #f9f9f9; }
+
+/* Item riscado (Pronto) */
+.item-row.checked { opacity: 0.4; text-decoration: line-through; background: #eee; }
+
+.item-qtd {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #333;
+  margin-right: 10px;
+  min-width: 30px;
+}
+.item-desc { flex: 1; font-size: 1.1rem; font-weight: 600; line-height: 1.2; }
+.item-adds { display: block; font-size: 0.85rem; color: #666; font-weight: normal; margin-top: 2px; }
+.item-obs { 
+  display: block; background: #ffeba7; color: #856404; 
+  font-size: 0.9rem; padding: 2px 5px; border-radius: 3px; 
+  margin-top: 4px; font-weight: bold;
+}
+
+/* RODAPÉ E BOTÕES */
+.ticket-footer {
+  padding: 10px;
+  background: #eee;
+  border-top: 1px solid #ddd;
+}
+
+.btn-kds {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-concluir { background: #333; color: white; }
+.btn-concluir:hover { background: #000; }
+
+.btn-undo { background: #ffc107; color: black; }
+.btn-undo:hover { background: #e0a800; }
+
+/* MODO VAZIO */
+.empty-state {
+  text-align: center;
+  margin-top: 100px;
+  color: #555;
+}

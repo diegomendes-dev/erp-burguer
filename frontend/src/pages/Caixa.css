@@ -1,0 +1,235 @@
+/* --- CAIXA PROFISSIONAL (PDV) --- */
+.caixa-layout {
+  display: flex;
+  height: calc(100vh - 70px);
+  background-color: #f0f2f5;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* LADO ESQUERDO: CATÁLOGO */
+.caixa-catalogo {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.filtros-container {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  margin-bottom: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+.busca-input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  outline: none;
+}
+.busca-input:focus { border-color: #ea1d2c; }
+
+.categorias-list {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 5px;
+  margin-bottom: 15px;
+}
+
+.tag-categoria {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid #ddd;
+  background: white;
+  cursor: pointer;
+  white-space: nowrap;
+  font-weight: 600;
+  transition: 0.2s;
+}
+.tag-categoria:hover { background: #f9f9f9; }
+
+/* GRID DE PRODUTOS */
+.grid-produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 15px;
+  padding-bottom: 20px;
+}
+
+.card-produto {
+  background: white;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 120px;
+  position: relative;
+}
+
+.card-produto:hover { border-color: #ea1d2c; transform: translateY(-3px); }
+
+.card-produto h4 { margin: 0 0 5px 0; font-size: 0.95rem; color: #333; line-height: 1.3; }
+.card-produto .preco { font-weight: 800; color: #28a745; font-size: 1.1rem; margin-top: auto; }
+
+/* PRODUTO INDISPONÍVEL */
+.card-produto.indisponivel {
+  opacity: 0.6;
+  background: #e9ecef;
+  pointer-events: none; /* Bloqueia clique */
+  border-color: #ccc;
+}
+.card-produto.indisponivel::after {
+  content: 'ESGOTADO';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  border: 2px solid #555;
+  color: #555;
+  padding: 5px 10px;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+/* LADO DIREITO: CARRINHO */
+.caixa-carrinho {
+  width: 420px;
+  background: white;
+  border-left: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -5px 0 15px rgba(0,0,0,0.03);
+}
+
+.carrinho-header {
+  padding: 15px 20px;
+  background: #ea1d2c;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.carrinho-header h3 { margin: 0; font-size: 1.1rem; }
+
+.lista-itens {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+  background: #fff;
+}
+
+.item-pedido {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px dashed #eee;
+  animation: fadeIn 0.2s;
+}
+@keyframes fadeIn { from{opacity:0; transform:translateX(-10px);} to{opacity:1; transform:translateX(0);} }
+
+.item-info strong { display: block; font-size: 0.95rem; color: #333; }
+.item-info small { color: #666; font-size: 0.8rem; display: block; margin-top: 2px; }
+.btn-remove { background: none; border: none; color: #ea1d2c; cursor: pointer; font-size: 0.8rem; font-weight: bold; }
+
+/* ÁREA DE CHECKOUT */
+.checkout-area {
+  background: #f8f9fa;
+  padding: 20px;
+  border-top: 1px solid #ddd;
+}
+
+.form-checkout { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.input-check { padding: 10px; border: 1px solid #ccc; border-radius: 4px; width: 100%; font-size: 0.9rem; }
+.select-check { padding: 10px; border: 1px solid #ccc; border-radius: 4px; width: 100%; font-size: 0.9rem; background: white; }
+
+/* TROCO ALERT */
+.box-troco {
+  background: #fff3cd;
+  border: 1px solid #ffeeba;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.troco-display { font-weight: bold; color: #856404; margin-left: auto; }
+
+.resumo-valores { margin: 15px 0; border-top: 1px solid #ddd; padding-top: 10px; }
+.linha-valor { display: flex; justify-content: space-between; margin-bottom: 5px; color: #555; font-size: 0.9rem; }
+.linha-total { display: flex; justify-content: space-between; font-size: 1.4rem; font-weight: 800; color: #333; margin-top: 10px; }
+
+.btn-group { display: flex; gap: 10px; }
+.btn-print { flex: 1; padding: 15px; background: white; border: 1px solid #333; color: #333; font-weight: bold; border-radius: 6px; cursor: pointer; }
+.btn-finish { flex: 2; padding: 15px; background: #28a745; border: none; color: white; font-weight: bold; border-radius: 6px; cursor: pointer; font-size: 1.1rem; }
+.btn-finish:hover { background: #218838; }
+
+/* MODAL */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(2px);
+  display: flex; justify-content: center; align-items: center; z-index: 1000;
+}
+.modal-content {
+  background: white; width: 90%; max-width: 450px;
+  padding: 25px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.adic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 15px 0; }
+.adic-item {
+  padding: 10px; border: 1px solid #eee; border-radius: 6px; cursor: pointer; text-align: center; font-size: 0.9rem;
+}
+.adic-item.selected { background: #fff0f1; border-color: #ea1d2c; color: #ea1d2c; font-weight: bold; }
+
+/* --- CORREÇÃO DO CUPOM (ADICIONE NO FINAL DO ARQUIVO) --- */
+
+/* 1. Na tela normal: ESCONDE o cupom */
+#area-impressao {
+  display: none;
+}
+
+/* 2. Na hora de imprimir: MOSTRA o cupom e ESCONDE o site */
+@media print {
+  /* Esconde o site todo */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Mostra o cupom */
+  #area-impressao {
+    display: block !important; /* Força aparecer */
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: white;
+    color: black;
+    font-family: 'Courier New', Courier, monospace; /* Fonte de recibo */
+    font-size: 12px;
+    visibility: visible;
+    z-index: 9999; /* Fica por cima de tudo */
+  }
+
+  /* Garante que o conteúdo do cupom fique visível */
+  #area-impressao * {
+    visibility: visible;
+  }
+
+  /* Remove margens e cabeçalhos do navegador */
+  @page {
+    margin: 0;
+    size: auto;
+  }
+}

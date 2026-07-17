@@ -1,0 +1,138 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./banco.db"
+}
+
+// --- PRODUTOS & ESTOQUE ---
+
+model Produto {
+  id          Int      @id @default(autoincrement())
+  nome        String
+  preco       Float
+  categoria   String   @default("Geral")
+  disponivel  Boolean  @default(true)
+  fichas      FichaTecnica[]
+  itensPedido ItemPedido[]
+}
+
+model Ingrediente {
+  id            Int      @id @default(autoincrement())
+  nome          String
+  unidade       String   @default("un")
+  quantidade    Float    @default(0)
+  custoUnitario Float    @default(0)
+  fichas        FichaTecnica[]
+  movimentacoes MovimentacaoEstoque[]
+}
+
+model FichaTecnica {
+  id            Int         @id @default(autoincrement())
+  produtoId     Int
+  produto       Produto     @relation(fields: [produtoId], references: [id], onDelete: Cascade)
+  ingredienteId Int
+  ingrediente   Ingrediente @relation(fields: [ingredienteId], references: [id])
+  quantidade    Float
+}
+
+model MovimentacaoEstoque {
+  id            Int         @id @default(autoincrement())
+  dataHora      DateTime    @default(now())
+  ingredienteId Int
+  ingrediente   Ingrediente @relation(fields: [ingredienteId], references: [id])
+  quantidade    Float
+  motivo        String
+  custoTotal    Float?
+}
+
+// --- PEDIDOS & VENDAS ---
+
+model Pedido {
+  id               Int          @id @default(autoincrement())
+  dataHora         DateTime     @default(now())
+  clienteNome      String
+  telefone         String?
+  endereco         String?
+  tipoEntrega      String       @default("BALCAO")
+  pagamento        String       @default("Dinheiro")
+  total            Float        @default(0)
+  valorTaxa        Float        @default(0)
+  desconto         Float        @default(0)
+  observacaoPedido String?
+  status           String       @default("PENDENTE")
+  itens            ItemPedido[]
+}
+
+model ItemPedido {
+  id                  Int      @id @default(autoincrement())
+  pedidoId            Int
+  pedido              Pedido   @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  produtoId           Int
+  produto             Produto  @relation(fields: [produtoId], references: [id])
+  quantidade          Int
+  precoTotal          Float
+  observacao          String?
+  adicionaisDescricao String?
+  adicionaisIds       String?
+}
+
+model Adicional {
+  id    Int    @id @default(autoincrement())
+  nome  String
+  preco Float
+}
+
+// --- FINANCEIRO AVANÇADO ---
+
+model Financeiro {
+  id        Int      @id @default(autoincrement())
+  dataHora  DateTime @default(now())
+  tipo      String
+  descricao String
+  valor     Float
+  categoria String?
+}
+
+model ContaPagar {
+  id            Int       @id @default(autoincrement())
+  descricao     String
+  valor         Float
+  vencimento    DateTime
+  categoria     String
+  status        String    @default("PENDENTE")
+  dataPagamento DateTime?
+}
+
+model Caixa {
+  id             Int       @id @default(autoincrement())
+  dataAbertura   DateTime  @default(now())
+  dataFechamento DateTime?
+  saldoInicial   Float
+  saldoFinal     Float?
+  saldoSistema   Float?
+  diferenca      Float?
+  status         String    @default("ABERTO")
+  observacao     String?
+}
+
+// --- CLIENTES & CONFIG ---
+
+model Cliente {
+  id           Int      @id @default(autoincrement())
+  nome         String
+  telefone     String   @unique
+  endereco     String?
+  ultimaCompra DateTime @default(now())
+  qtdPedidos   Int      @default(0)
+}
+
+model ConfigLoja {
+  id           Int     @id @default(autoincrement())
+  nomeLoja     String  @default("Minha Hamburgueria")
+  telefoneLoja String?
+  taxaPadrao   Float   @default(0)
+  metaDiaria   Float   @default(1000.0)
+}

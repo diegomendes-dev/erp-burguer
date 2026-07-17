@@ -1,0 +1,192 @@
+/* --- APP.CSS: VISUAL IFOOD CLEAN --- */
+:root {
+  --primary: #ea1d2c;       /* Vermelho iFood */
+  --primary-hover: #b6000e;
+  --bg-body: #f2f2f2;       /* Fundo Cinza Claro */
+  --bg-card: #ffffff;       /* Branco Puro */
+  --text-main: #3e3e3e;     /* Preto Suave */
+  --text-light: #717171;    /* Cinza Texto */
+  --border: #e6e6e6;        /* Borda bem suave */
+  --radius: 8px;
+  --shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+body {
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+button { cursor: pointer; transition: 0.2s; font-family: inherit; }
+
+/* HEADER FIXO */
+.main-header {
+  background: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.main-header h1 { margin: 0; font-size: 1.4rem; color: var(--primary); font-weight: 800; }
+
+/* CONTAINER DASHBOARD */
+.dashboard-home {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* --- CORREÇÃO DO GRID (O QUE VOCÊ PEDIU) --- */
+.cards-resumo-container {
+  display: grid;
+  /* Isso força 4 colunas no PC, e ajusta automaticamente sem quebrar pra 1 só tão fácil */
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+/* Se a tela for menor (Tablet/Zoom), força 2 colunas */
+@media (max-width: 900px) {
+  .cards-resumo-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Se for celular muito pequeno, aí sim 1 coluna */
+@media (max-width: 480px) {
+  .cards-resumo-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* CARD KPI (DADOS) */
+.card-kpi {
+  background: white;
+  padding: 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100px;
+}
+.card-kpi::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--primary);
+}
+.card-kpi small { font-size: 0.75rem; text-transform: uppercase; color: var(--text-light); letter-spacing: 0.5px; margin-bottom: 5px; }
+.card-kpi .valor { font-size: 1.8rem; font-weight: 700; color: #333; }
+
+/* MENU ACESSO RÁPIDO */
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 botões lado a lado */
+  gap: 20px;
+}
+
+.nav-card {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 25px;
+  border-radius: var(--radius);
+  text-align: center;
+  font-weight: 600;
+  color: var(--text-main);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.nav-card:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
+.nav-card span { font-size: 2rem; }
+
+/* BOTÃO VOLTAR GLOBAL */
+.btn-voltar {
+  background: white; border: 1px solid #ddd; padding: 5px 15px; border-radius: 20px; font-weight: bold; color: #555;
+}
+.btn-voltar:hover { border-color: var(--primary); color: var(--primary); }
+
+/* UTILITÁRIOS PARA OS COMPONENTES */
+input, select {
+  background: white; border: 1px solid #ddd; padding: 10px; border-radius: 4px; width: 100%; color: #333;
+}
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5);
+  display: flex; justify-content: center; align-items: center; z-index: 999;
+}
+.modal-content {
+  background: white; padding: 25px; border-radius: 8px; width: 90%; max-width: 450px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+@media print {
+  body * { visibility: hidden; }
+  #area-impressao, #area-impressao * { visibility: visible; }
+  #area-impressao { position: absolute; left: 0; top: 0; width: 100%; }
+}
+
+/* --- CUPOM TÉRMICO (A MÁGICA DA IMPRESSÃO) --- */
+@media print {
+  /* Some com tudo da tela */
+  body * {
+    visibility: hidden;
+    height: 0;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Mostra só a área de impressão */
+  #area-impressao, #area-impressao * {
+    visibility: visible;
+    height: auto;
+    overflow: visible;
+  }
+
+  #area-impressao {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%; /* Ocupa a largura do papel configurado no driver */
+    margin: 0;
+    padding: 0;
+    background: white;
+    color: black;
+    font-family: 'Courier New', Courier, monospace; /* Fonte monoespaçada alinha melhor */
+    font-size: 12px; /* Tamanho padrão legível */
+    line-height: 1.2;
+  }
+
+  /* Estilização interna do Cupom */
+  .cupom-header { text-align: center; margin-bottom: 10px; border-bottom: 1px dashed #000; padding-bottom: 5px; }
+  .cupom-header h2 { margin: 0; font-size: 16px; font-weight: bold; text-transform: uppercase; }
+  .cupom-header p { margin: 2px 0; font-size: 11px; }
+
+  .cupom-info { margin-bottom: 10px; border-bottom: 1px dashed #000; padding-bottom: 5px; }
+  .cupom-info p { margin: 2px 0; font-weight: bold; font-size: 14px; } /* Cliente Grande */
+  
+  .cupom-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+  .cupom-table td { vertical-align: top; padding: 2px 0; }
+  .cupom-qtd { font-weight: bold; width: 20px; }
+  .cupom-item { font-weight: bold; }
+  .cupom-sub { display: block; font-size: 10px; font-weight: normal; font-style: italic; }
+  .cupom-obs { display: block; font-size: 11px; font-weight: bold; background: #eee; margin-top: 2px; }
+  .cupom-preco { text-align: right; }
+
+  .cupom-totais { border-top: 1px dashed #000; padding-top: 5px; margin-top: 5px; text-align: right; }
+  .cupom-total-final { font-size: 16px; font-weight: bold; margin-top: 5px; }
+
+  .cupom-footer { text-align: center; margin-top: 15px; font-size: 10px; }
+
+  /* Tira margens do navegador */
+  @page { margin: 0; size: auto; }
+}
